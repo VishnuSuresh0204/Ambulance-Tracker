@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Ambulance Portal - Ambulance Tracker{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #d90429;
+            --secondary: #ef233c;
+            --accent: #2b2d42;
+            --danger: #d90429;
+            --dark: #2b2d42;
+            --light: #edf2f4;
+            --white: #ffffff;
+            --gray: #8d99ae;
+            --navbar-height: 80px;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            display: flex;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+
+        .main-wrapper {
+            display: flex;
+            flex: 1;
+        }
+
+        .sidebar {
+            width: 100%;
+            background: var(--white);
+            height: var(--navbar-height);
+            position: fixed;
+            left: 0;
+            top: 0;
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 0;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-item {
+            margin-bottom: 0;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: rgba(217, 4, 41, 0.05);
+            color: var(--primary);
+        }
+
+        .main {
+            width: 100%;
+            padding: 40px;
+            margin-top: var(--navbar-height);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .brand-indicator {
+            background: var(--primary);
+            color: var(--white);
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 8px 18px;
+            border-radius: 5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary);
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 25px;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: var(--accent);
+            text-align: left;
+            padding: 15px;
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .status-badge {
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        /* En-route */
+        .badge-approved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        /* Completed */
+        .badge-emergency {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Emergency */
+
+        .footer {
+            background: var(--accent);
+            color: var(--white);
+            padding: 40px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-wrapper">
+        <div class="sidebar">
+            <a href="/ambulance_home" class="logo">
+                <i class="fas fa-ambulance"></i> AMBULANCE <span>UNIT</span>
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="/ambulance_home"
+                        class="nav-link {% if request.path == '/ambulance_home' %}active{% endif %}">
+                        <i class="fas fa-tachometer-alt"></i> Duty Desk
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/ambulance_view_bookings"
+                        class="nav-link {% if request.path == '/ambulance_view_bookings' %}active{% endif %}">
+                        <i class="fas fa-list-ul"></i> Mission History
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/logout" class="nav-link" style="color: var(--danger);">
+                        <i class="fas fa-power-off"></i> Off Duty
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="main">
+            {% if messages %}
+            <div>
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {% block ambulance_body %}
+            {% endblock %}
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 Ambulance Tracker System. Field Operations Interface. Stay safe, save lives.</p>
+    </footer>
+</body>
+
+</html>

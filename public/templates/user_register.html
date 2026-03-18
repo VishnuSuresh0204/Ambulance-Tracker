@@ -1,0 +1,134 @@
+{% extends 'commen.html' %}
+{% block body %}
+
+<style>
+  .error-message {
+    color: red;
+    font-size: 0.85rem;
+  }
+  .form-control:invalid {
+    border-color: red;
+  }
+  .form-control:valid {
+    border-color: green;
+  }
+</style>
+
+<div style="display: flex; justify-content: center; align-items: center; min-height: 70vh;">
+  <div class="card" style="width: 100%; max-width: 600px;">
+    
+    <div style="text-align: center; margin-bottom: 30px;">
+      <i class="fas fa-user-circle" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 15px;"></i>
+      <h2>User Registration</h2>
+      <p style="color: var(--gray);">Create your account to book emergency medical services</p>
+    </div>
+
+    <form action="/register_user/" method="post" enctype="multipart/form-data" id="registerForm" novalidate>
+      {% csrf_token %}
+
+      <!-- Row 1 -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" name="name" class="form-control"
+                 pattern="[A-Za-z ]{3,50}"
+                 required
+                 title="Name should contain only letters and be 3-50 characters long">
+          <div class="error-message"></div>
+        </div>
+
+        <div class="form-group">
+          <label>Profile Photo</label>
+          <input type="file" name="profile_pic" class="form-control"
+                 accept="image/png, image/jpeg"
+                 required>
+          <div class="error-message"></div>
+        </div>
+
+      </div>
+
+      <!-- Row 2 -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" name="email" class="form-control"
+                 required>
+          <div class="error-message"></div>
+        </div>
+
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" name="phone" class="form-control"
+                 pattern="[6-9]{1}[0-9]{9}"
+                 maxlength="10"
+                 required
+                 title="Enter a valid 10-digit Indian phone number">
+          <div class="error-message"></div>
+        </div>
+
+      </div>
+
+      <!-- Row 3 -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" name="username" class="form-control"
+                 pattern="[A-Za-z0-9_]{4,20}"
+                 required
+                 title="Username must be 4-20 characters (letters, numbers, underscore)">
+          <div class="error-message"></div>
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" name="password" class="form-control"
+                 pattern="^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*#?&]{6,}$"
+                 required
+                 title="Password must be at least 6 characters with at least 1 letter and 1 number">
+          <div class="error-message"></div>
+        </div>
+
+      </div>
+
+      <!-- Address -->
+      <div class="form-group">
+        <label>Address</label>
+        <textarea name="address" class="form-control"
+                  minlength="10"
+                  required></textarea>
+        <div class="error-message"></div>
+      </div>
+
+      <button type="submit" class="btn-submit">Register Now</button>
+
+    </form>
+  </div>
+</div>
+
+<script>
+document.getElementById("registerForm").addEventListener("submit", function(event) {
+  let form = this;
+  let inputs = form.querySelectorAll(".form-control");
+  let isValid = true;
+
+  inputs.forEach(function(input) {
+    let errorDiv = input.nextElementSibling;
+
+    if (!input.checkValidity()) {
+      isValid = false;
+      errorDiv.textContent = input.validationMessage;
+    } else {
+      errorDiv.textContent = "";
+    }
+  });
+
+  if (!isValid) {
+    event.preventDefault();
+  }
+});
+</script>
+
+{% endblock %}

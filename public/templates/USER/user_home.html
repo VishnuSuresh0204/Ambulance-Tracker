@@ -1,0 +1,29 @@
+{% extends 'USER/commen.html' %}
+
+{% block title %}User Portal - Ambulance Tracker{% endblock %}
+
+{% block user_body %}
+<div class="header">
+    <div>
+        <h1>Welcome, {{ u.name }}!</h1>
+        <p style="color: var(--gray);">Rapid Emergency Medical Services at your fingertips</p>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Emergency Dashboard</h2>
+    <p style="margin-top: 15px; color: var(--gray);">Need an ambulance? We're here to help you coordinate with the
+        nearest medical facilities instantly.</p>
+    <div
+        style="margin-top: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+        <a href="/user_view_ambulances" class="btn btn-primary"
+            style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 100px; font-size: 1.1rem;">
+            <i class="fas fa-ambulance"></i> Book Ambulance
+        </a>
+        <a href="/user_view_bookings" class="btn"
+            style="background: #edf2f4; color: var(--accent); display: flex; align-items: center; justify-content: center; gap: 10px; height: 100px; font-size: 1.1rem;">
+            <i class="fas fa-history"></i> My Trips
+        </a>
+    </div>
+</div>
+{% endblock %}

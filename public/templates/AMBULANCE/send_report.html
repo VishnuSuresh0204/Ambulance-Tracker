@@ -1,0 +1,84 @@
+{% extends 'AMBULANCE/commen.html' %}
+{% block ambulance_body %}
+
+<div class="container py-5" style="max-width: 800px;">
+
+    <!-- ===== PAGE HEADER ===== -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body d-flex justify-content-between align-items-center">
+            <div>
+                <h3 class="mb-1">Medical Incident Report</h3>
+                <p class="text-muted mb-0">
+                    Mission ID: <strong>#{{ bid }}</strong>
+                </p>
+            </div>
+            <div>
+                <i class="fas fa-ambulance fa-2x text-primary"></i>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ===== REPORT FORM ===== -->
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-light">
+            <h5 class="mb-0">Clinical Documentation</h5>
+        </div>
+
+        <div class="card-body">
+
+            <form action="/ambulance_send_report/?id={{ bid }}" method="post">
+                {% csrf_token %}
+
+                <!-- SECTION 1 -->
+                <div class="mb-4">
+                    <h6 class="text-primary mb-3">1. Primary Condition Assessment</h6>
+
+                    <label class="form-label fw-semibold">Patient Condition Details</label>
+                    <textarea 
+                        name="condition" 
+                        class="form-control" 
+                        rows="4" 
+                        required
+                        placeholder="Describe patient's condition upon arrival, responsiveness, injuries, symptoms, etc.">
+                    </textarea>
+                </div>
+
+
+                <!-- SECTION 2 -->
+                <div class="mb-4">
+                    <h6 class="text-primary mb-3">2. Vitals & Emergency Interventions</h6>
+
+                    <label class="form-label fw-semibold">Recorded Vitals and Care Provided</label>
+                    <textarea 
+                        name="vitals" 
+                        class="form-control" 
+                        rows="4" 
+                        required
+                        placeholder="BP, Heart Rate, SpO2, Respiratory Rate, medications administered, CPR, oxygen support, etc.">
+                    </textarea>
+                </div>
+
+
+                <!-- ACTION SECTION -->
+                <hr class="my-4">
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <small class="text-muted">
+                        Ensure all information is accurate before submission.
+                    </small>
+
+                    <button type="submit" class="btn btn-primary px-4">
+                        <i class="fas fa-paper-plane me-2"></i>
+                        Submit Report
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

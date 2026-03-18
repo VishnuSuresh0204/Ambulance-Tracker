@@ -1,0 +1,163 @@
+{% extends 'commen.html' %}
+{% block body %}
+
+<style>
+    .error-message {
+        color: red;
+        font-size: 0.85rem;
+    }
+    .form-control:invalid {
+        border-color: red;
+    }
+    .form-control:valid {
+        border-color: green;
+    }
+</style>
+
+<div style="display: flex; justify-content: center; align-items: center; min-height: 70vh; padding: 40px 20px;">
+    <div class="card" style="width: 100%; max-width: 600px;">
+
+        <div style="text-align: center; margin-bottom: 30px;">
+            <i class="fas fa-ambulance" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 15px;"></i>
+            <h2>Ambulance Unit Registration</h2>
+            <p style="color: var(--gray);">Register your unit to join the emergency network</p>
+        </div>
+
+        <form action="/register_ambulance/" method="post" enctype="multipart/form-data" id="ambulanceForm" novalidate>
+            {% csrf_token %}
+
+            <!-- Username & Password -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" name="username" class="form-control"
+                           pattern="[A-Za-z0-9_]{4,20}"
+                           required
+                           title="Username must be 4-20 characters (letters, numbers, underscore)"
+                           placeholder="Choose username">
+                    <div class="error-message"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" class="form-control"
+                           pattern="^(?=.*[A-Z])(?=.*[a-z])(?=.*\d).{6,}$"
+                           required
+                           title="Password must contain uppercase, lowercase and number (min 6 characters)"
+                           placeholder="Choose strong password">
+                    <div class="error-message"></div>
+                </div>
+
+            </div>
+
+            <!-- Hospital Selection -->
+            <div class="form-group">
+                <label>Associated Hospital</label>
+                <select name="hospital" class="form-control" required>
+                    <option value="">Select Hospital</option>
+                    {% for h in hospitals %}
+                        <option value="{{ h.id }}">{{ h.hospital_name }} ({{ h.location }})</option>
+                    {% empty %}
+                        <option disabled>No approved hospitals available</option>
+                    {% endfor %}
+                </select>
+                <div class="error-message"></div>
+                <small style="color: var(--gray);">Ambulances must be linked to an approved hospital</small>
+            </div>
+
+            <!-- Ambulance No & Driver -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                
+                <div class="form-group">
+                    <label>Ambulance Number</label>
+                    <input type="text" name="ambulance_no" class="form-control"
+                           pattern="^[A-Z]{2}-[0-9]{2}-[A-Z]{1,2}-[0-9]{4}$"
+                           required
+                           title="Format: KL-01-AB-1234"
+                           placeholder="e.g. KL-01-AB-1234">
+                    <div class="error-message"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Driver Name</label>
+                    <input type="text" name="driver_name" class="form-control"
+                           pattern="[A-Za-z ]{3,50}"
+                           required
+                           title="Driver name must contain only letters (3-50 characters)"
+                           placeholder="Full name">
+                    <div class="error-message"></div>
+                </div>
+
+            </div>
+
+            <!-- Phone -->
+            <div class="form-group">
+                <label>Contact Phone</label>
+                <input type="tel" name="phone" class="form-control"
+                       pattern="[6-9]{1}[0-9]{9}"
+                       maxlength="10"
+                       required
+                       title="Enter valid 10-digit Indian number"
+                       placeholder="10-digit number">
+                <div class="error-message"></div>
+            </div>
+
+            <!-- Documents -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                
+                <div class="form-group">
+                    <label>Driver's License (Image/PDF)</label>
+                    <input type="file" name="license" class="form-control"
+                           accept="image/png, image/jpeg, application/pdf"
+                           required>
+                    <div class="error-message"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Vehicle Registration (Image/PDF)</label>
+                    <input type="file" name="registration_doc" class="form-control"
+                           accept="image/png, image/jpeg, application/pdf"
+                           required>
+                    <div class="error-message"></div>
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn-submit" style="margin-top: 10px;">
+                Apply for Registration
+            </button>
+
+            <p style="text-align: center; margin-top: 20px;">
+                Are you a Hospital?
+                <a href="/register_hospital" style="color: var(--primary);">Register here</a>
+            </p>
+
+        </form>
+    </div>
+</div>
+
+<script>
+document.getElementById("ambulanceForm").addEventListener("submit", function(event) {
+    let form = this;
+    let inputs = form.querySelectorAll(".form-control");
+    let isValid = true;
+
+    inputs.forEach(function(input) {
+        let errorDiv = input.nextElementSibling;
+
+        if (!input.checkValidity()) {
+            isValid = false;
+            errorDiv.textContent = input.validationMessage;
+        } else {
+            errorDiv.textContent = "";
+        }
+    });
+
+    if (!isValid) {
+        event.preventDefault();
+    }
+});
+</script>
+
+{% endblock %}

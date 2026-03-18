@@ -1,0 +1,55 @@
+{% extends 'USER/commen.html' %}
+{% block user_body %}
+
+<div class="header">
+    <div>
+        <h1>Available Ambulances</h1>
+        <p style="color: var(--gray);">Find and book emergency transport near you</p>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px;">
+    {% for i in val %}
+    <div class="card" style="padding: 0; overflow: hidden; border-top: 5px solid var(--primary);">
+        <div style="background: #eee; height: 160px; display: flex; align-items: center; justify-content: center;">
+            <i class="fas fa-ambulance" style="font-size: 4rem; color: var(--primary);"></i>
+        </div>
+        <div style="padding: 20px;">
+            <h3 style="margin-bottom: 5px;">{{ i.ambulance_no }}</h3>
+            <p style="color: var(--gray); font-size: 0.9rem; margin-bottom: 15px;">
+                <i class="fas fa-hospital"></i> {{ i.hospital.hospital_name }}<br>
+                <i class="fas fa-location-dot"></i>
+                {% if i.current_location %}{{ i.current_location }}{% else %}Location active{% endif %}
+            </p>
+
+            <div style="background: var(--light); padding: 12px; border-radius: 5px; margin-bottom: 15px;">
+                <p style="font-size: 0.85rem; margin-bottom: 5px;"><strong>Driver:</strong> {{ i.driver_name }}</p>
+                <p style="font-size: 0.85rem;"><strong>Phone:</strong> {{ i.phone }}</p>
+            </div>
+
+            <span class="status-badge 
+                {% if i.trip_status == 'available' %}badge-available
+                {% else %}badge-on-trip
+                {% endif %}" style="display: inline-block; margin-bottom: 15px;">
+                {{ i.trip_status|upper }}
+            </span>
+
+            {% if i.trip_status == 'available' %}
+            <a href="/user_book_ambulance/?aid={{ i.id }}" class="btn btn-primary"
+                style="display: block; text-align: center;">Book Emergency Service</a>
+            {% else %}
+            <button class="btn"
+                style="display: block; width: 100%; cursor: not-allowed; background: #ddd; color: #888;">Currently
+                Unavailable</button>
+            {% endif %}
+        </div>
+    </div>
+    {% empty %}
+    <div class="card" style="grid-column: 1/-1; text-align: center; padding: 50px;">
+        <i class="fas fa-search" style="font-size: 3rem; color: var(--gray); margin-bottom: 20px;"></i>
+        <p style="color: var(--gray);">No ambulances found in your network.</p>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

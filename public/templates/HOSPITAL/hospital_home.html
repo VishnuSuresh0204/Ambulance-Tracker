@@ -1,0 +1,29 @@
+{% extends 'HOSPITAL/commen.html' %}
+
+{% block title %}Hospital Dashboard - Ambulance Tracker{% endblock %}
+
+{% block hospital_body %}
+<div class="header">
+    <div>
+        <h1>Hospital Command Center</h1>
+        <p style="color: var(--gray);">Welcome Back, {{ h.hospital_name }}</p>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Operation Overview</h2>
+    <p style="margin-top: 15px; color: var(--gray);">Monitor your ambulance fleet, manage emergency response tasks, and
+        review medical coordination incident logs here.</p>
+    <div
+        style="margin-top: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+        <a href="/hospital_view_emergency_requests/" class="btn btn-primary"
+            style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 100px; font-size: 1.1rem;">
+            <i class="fas fa-heartbeat"></i> Emergency Tasks
+        </a>
+        <a href="/hospital_view_ambulances/" class="btn"
+            style="background: #edf2f4; color: var(--accent); display: flex; align-items: center; justify-content: center; gap: 10px; height: 100px; font-size: 1.1rem;">
+            <i class="fas fa-ambulance"></i> Fleet Control
+        </a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends 'ADMIN/commen.html' %}
+{% block admin_body %}
+<div class="header">
+    <div>
+        <h1>All Feedback</h1>
+        <p style="color: var(--gray);">Monitor user ratings and comments</p>
+    </div>
+</div>
+
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>User</th>
+                <th>Target</th>
+                <th>Message</th>
+                <th>Rating</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in val %}
+            <tr>
+                <td>{{ i.created_at|date:"M d, Y" }}</td>
+                <td>{{ i.user.name }}</td>
+                <td>
+                    {% if i.ambulance %}
+                    <span style="color: var(--primary);">Ambulance: {{ i.ambulance.ambulance_no }}</span>
+                    {% elif i.hospital %}
+                    <span style="color: var(--accent);">Hospital: {{ i.hospital.hospital_name }}</span>
+                    {% endif %}
+                </td>
+                <td style="max-width: 300px;">{{ i.feedback }}</td>
+                <td>
+                    <div style="color: #ff9800;">
+                        {% for star in "12345" %}
+                        <i class="{% if forloop.counter <= i.rating %}fas{% else %}far{% endif %} fa-star"></i>
+                        {% endfor %}
+                    </div>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" style="text-align: center; color: var(--gray); padding: 40px;">No feedback received yet.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

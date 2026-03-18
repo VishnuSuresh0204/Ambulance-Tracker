@@ -1,0 +1,146 @@
+{% extends 'HOSPITAL/commen.html' %}
+{% block hospital_body %}
+<div class="header">
+    <div>
+        <h1>Emergency Queue</h1>
+        <p style="color: var(--gray);">Pending medical assistance requests</p>
+    </div>
+</div>
+
+<div class="card" style="padding: 0; overflow: hidden;">
+    <table>
+        <thead>
+            <tr>
+                <th>Time</th>
+                <th>Patient</th>
+                <th>Location</th>
+                <th>Unit Assigned</th>
+                <th>Status</th>
+                <th>Details</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in val %}
+            <tr>
+                <td>{{ i.booking_date|date:"H:i, d M" }}</td>
+                <td style="font-weight: 600;">
+                    {% if i.patient_name %}
+                    {{ i.patient_name }}
+                    <div style="font-size: 0.75rem; color: var(--gray); font-weight: 400;">
+                        {{ i.patient_age }}yr, {{ i.patient_gender }}
+                    </div>
+                    {% else %}
+                    {{ i.user.name }}
+                    {% endif %}
+                </td>
+                <td style="font-size: 0.85rem;">{{ i.pickup_location }}</td>
+                <td>{{ i.ambulance.ambulance_no }}</td>
+                <td>
+                    <span class="status-badge 
+                        {% if i.status == 'requested' or i.status == 'pending' %}badge-pending
+                        {% elif i.status == 'completed' %}badge-approved
+                        {% else %}badge-on-trip{% endif %}">
+                        {{ i.status|upper }}
+                    </span>
+                    {% if i.accepted_at %}
+                    <div style="font-size: 0.7rem; color: var(--gray); margin-top: 3px;">
+                        <i class="fas fa-clock"></i>
+                        {% if i.status == 'reached hospital' or i.status == 'completed' %}
+                        {{ i.reached_hospital_at|timesince }} ago
+                        {% elif i.status == 'picked up' %}
+                        {{ i.picked_up_at|timesince }} ago
+                        {% else %}
+                        {{ i.accepted_at|timesince }} ago
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </td>
+                <td>
+                    <button class="btn" onclick="toggleDetails({{ i.id }})"
+                        style="padding: 5px 10px; font-size: 0.75rem; background: var(--light);">
+                        <i class="fas fa-eye"></i> Timeline
+                    </button>
+                </td>
+            </tr>
+            <tr id="details-{{ i.id }}" style="display: none; background: #f8f9fa;">
+                <td colspan="6" style="padding: 20px;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div>
+                            <h6 style="margin-bottom: 10px; color: var(--accent);">Mission Timeline</h6>
+                            <div style="font-size: 0.85rem;">
+                                <div style="margin-bottom: 8px;">
+                                    <i class="fas fa-circle" style="font-size: 0.5rem; color: #6c757d;"></i>
+                                    <strong>Requested:</strong> {{ i.booking_date|date:"d M Y, H:i" }}
+                                </div>
+                                {% if i.accepted_at %}
+                                <div style="margin-bottom: 8px;">
+                                    <i class="fas fa-circle" style="font-size: 0.5rem; color: #0d6efd;"></i>
+                                    <strong>Accepted:</strong> {{ i.accepted_at|date:"d M Y, H:i" }}
+                                </div>
+                                {% endif %}
+                                {% if i.reached_spot_at %}
+                                <div style="margin-bottom: 8px;">
+                                    <i class="fas fa-circle" style="font-size: 0.5rem; color: #fd7e14;"></i>
+                                    <strong>Reached Spot:</strong> {{ i.reached_spot_at|date:"d M Y, H:i" }}
+                                </div>
+                                {% endif %}
+                                {% if i.picked_up_at %}
+                                <div style="margin-bottom: 8px;">
+                                    <i class="fas fa-circle" style="font-size: 0.5rem; color: #d63384;"></i>
+                                    <strong>Picked Up:</strong> {{ i.picked_up_at|date:"d M Y, H:i" }}
+                                </div>
+                                {% endif %}
+                                {% if i.reached_hospital_at %}
+                                <div style="margin-bottom: 8px;">
+                                    <i class="fas fa-circle" style="font-size: 0.5rem; color: #0dcaf0;"></i>
+                                    <strong>Reached Hospital:</strong> {{ i.reached_hospital_at|date:"d M Y, H:i" }}
+                                </div>
+                                {% endif %}
+                                {% if i.completed_at %}
+                                <div style="margin-bottom: 8px;">
+                                    <i class="fas fa-circle" style="font-size: 0.5rem; color: #2bc067;"></i>
+                                    <strong>Completed:</strong> {{ i.completed_at|date:"d M Y, H:i" }}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div>
+                            <h6 style="margin-bottom: 10px; color: var(--accent);">Patient Information</h6>
+                            {% if i.patient_name %}
+                            <div style="font-size: 0.85rem; background: white; padding: 15px; border-radius: 8px;">
+                                <p style="margin-bottom: 5px;"><strong>Name:</strong> {{ i.patient_name }}</p>
+                                <p style="margin-bottom: 5px;"><strong>Age:</strong> {{ i.patient_age }} years</p>
+                                <p style="margin-bottom: 5px;"><strong>Gender:</strong> {{ i.patient_gender }}</p>
+                                {% if i.initial_condition %}
+                                <p style="margin-bottom: 0; margin-top: 10px;"><strong>Initial Condition:</strong></p>
+                                <p style="color: var(--gray); font-size: 0.8rem;">{{ i.initial_condition }}</p>
+                                {% endif %}
+                            </div>
+                            {% else %}
+                            <p style="font-size: 0.85rem; color: var(--gray);">Patient details not yet recorded</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" style="text-align: center; color: var(--gray); padding: 40px;">No active emergency
+                    requests in the queue.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+    function toggleDetails(id) {
+        var row = document.getElementById('details-' + id);
+        if (row.style.display === 'none') {
+            row.style.display = 'table-row';
+        } else {
+            row.style.display = 'none';
+        }
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Admin Dashboard - Ambulance Tracker{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #d90429;
+            --secondary: #ef233c;
+            --accent: #2b2d42;
+            --danger: #d90429;
+            --dark: #2b2d42;
+            --light: #edf2f4;
+            --white: #ffffff;
+            --gray: #8d99ae;
+            --navbar-height: 80px;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            display: flex;
+            min-height: 100vh;
+            flex-direction: column;
+        }
+
+        .main-wrapper {
+            display: flex;
+            flex: 1;
+        }
+
+        .sidebar {
+            width: 100%;
+            background: var(--white);
+            height: var(--navbar-height);
+            position: fixed;
+            left: 0;
+            top: 0;
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 0;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-item {
+            margin-bottom: 0;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: rgba(217, 4, 41, 0.05);
+            color: var(--primary);
+        }
+
+        .nav-link i {
+            width: 20px;
+            font-size: 1.1rem;
+        }
+
+        .main {
+            width: 100%;
+            padding: 40px;
+            margin-top: var(--navbar-height);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .icon-blue {
+            background: rgba(43, 45, 66, 0.1);
+            color: var(--accent);
+        }
+
+        .icon-green {
+            background: rgba(56, 176, 0, 0.1);
+            color: #38b000;
+        }
+
+        .icon-orange {
+            background: rgba(255, 152, 0, 0.1);
+            color: #ff9800;
+        }
+
+        .icon-red {
+            background: rgba(217, 4, 41, 0.1);
+            color: var(--danger);
+        }
+
+        .btn {
+            padding: 8px 18px;
+            border-radius: 5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 25px;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: var(--accent);
+            text-align: left;
+            padding: 15px;
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .status-badge {
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .badge-approved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .badge-rejected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .badge-blocked {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--accent);
+            color: var(--white);
+            padding: 60px 40px 30px;
+            width: 100%;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: var(--white);
+            position: relative;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+            width: 30px;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        .footer-col p,
+        .footer-col ul {
+            color: #adb5bd;
+            line-height: 1.6;
+            font-size: 0.9rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-col ul a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            font-size: 0.85rem;
+            color: #6c757d;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-wrapper">
+        <div class="sidebar">
+            <a href="/admin_home" class="logo">
+                <i class="fas fa-ambulance"></i> AMBULANCE <span>TRACKER</span>
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="/admin_home"
+                        class="nav-link {% if '/admin_home' in request.path %}active{% endif %}"><i
+                            class="fas fa-chart-line"></i> Dashboard</a>
+                </li>
+                <li class="nav-item"><a href="/admin_view_hospitals"
+                        class="nav-link {% if '/admin_view_hospitals' in request.path %}active{% endif %}"><i
+                            class="fas fa-hospital"></i> Hospitals</a></li>
+                <li class="nav-item"><a href="/admin_view_ambulances"
+                        class="nav-link {% if '/admin_view_ambulances' in request.path %}active{% endif %}"><i
+                            class="fas fa-ambulance"></i> Ambulances</a></li>
+                <li class="nav-item"><a href="/admin_view_users"
+                        class="nav-link {% if '/admin_view_users' in request.path %}active{% endif %}"><i
+                            class="fas fa-users"></i> Users</a></li>
+                <li class="nav-item"><a href="/admin_view_feedback"
+                        class="nav-link {% if '/admin_view_feedback' in request.path %}active{% endif %}"><i
+                            class="fas fa-star"></i> Feedback</a></li>
+                <li class="nav-item"><a href="/admin_view_reports"
+                        class="nav-link {% if '/admin_view_reports' in request.path %}active{% endif %}"><i
+                            class="fas fa-exclamation-triangle"></i> Reports</a></li>
+                <li class="nav-item">
+                    <a href="/logout" class="nav-link" style="color: var(--danger);">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="main">
+            {% if messages %}
+            <div>
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {% block admin_body %}
+            {% endblock %}
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="/"
+                    style="font-size: 24px; font-weight: 700; color: white; text-decoration: none; display: flex; align-items: center; gap: 12px; margin-bottom: 20px;">
+                    <i class="fas fa-ambulance"></i> ADMIN <span>PORTAL</span>
+                </a>
+                <p>System monitoring and management console for the Ambulance Tracker network. Ensuring rapid emergency
+                    response through coordinated data management.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Management</h4>
+                <ul>
+                    <li><a href="/admin_home">Dashboard</a></li>
+                    <li><a href="/admin_view_hospitals">Medical Centers</a></li>
+                    <li><a href="/admin_view_ambulances">Fleet Status</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Safety & Reports</h4>
+                <ul>
+                    <li><a href="/admin_view_complaints">User Complaints</a></li>
+                    <li><a href="/admin_view_all_feedback">Platform Ratings</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Admin Tools</h4>
+                <p>Version 2.0.4</p>
+                <p style="margin-top: 10px;"><i class="fas fa-user-shield"></i> System Admin Access</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Ambulance Tracker System. Administrative Interface. Saving lives via technology.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

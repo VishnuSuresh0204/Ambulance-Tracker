@@ -1,0 +1,142 @@
+{% extends 'commen.html' %}
+{% block body %}
+
+<style>
+    .error-message {
+        color: red;
+        font-size: 0.85rem;
+    }
+    .form-control:invalid {
+        border-color: red;
+    }
+    .form-control:valid {
+        border-color: green;
+    }
+</style>
+
+<div class="card" style="max-width: 600px; margin: 40px auto;">
+    
+    <h2 style="text-align: center; margin-bottom: 30px; color: var(--accent);">
+        <i class="fas fa-hospital-user"></i> Hospital Registration
+    </h2>
+
+    <form action="/register_hospital/" method="post" enctype="multipart/form-data" id="hospitalForm" novalidate>
+        {% csrf_token %}
+
+        <!-- Username -->
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" name="username" class="form-control"
+                   pattern="[A-Za-z0-9_]{4,20}"
+                   required
+                   title="Username must be 4-20 characters (letters, numbers, underscore only)"
+                   placeholder="Choose a username">
+            <div class="error-message"></div>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password" class="form-control"
+                   pattern="^(?=.*[A-Z])(?=.*[a-z])(?=.*\d).{6,}$"
+                   required
+                   title="Password must contain uppercase, lowercase and a number (min 6 characters)"
+                   placeholder="Choose a strong password">
+            <div class="error-message"></div>
+        </div>
+
+        <!-- Hospital Name -->
+        <div class="form-group">
+            <label>Hospital Name</label>
+            <input type="text" name="hospital_name" class="form-control"
+                   pattern="[A-Za-z0-9 .,&()-]{3,100}"
+                   required
+                   title="Hospital name must be 3-100 characters"
+                   placeholder="Full hospital name">
+            <div class="error-message"></div>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" name="email" class="form-control"
+                   required
+                   placeholder="hospital@example.com">
+            <div class="error-message"></div>
+        </div>
+
+        <!-- Phone -->
+        <div class="form-group">
+            <label>Contact Number</label>
+            <input type="tel" name="phone" class="form-control"
+                   pattern="[6-9]{1}[0-9]{9}"
+                   maxlength="10"
+                   required
+                   title="Enter a valid 10-digit Indian mobile number"
+                   placeholder="Emergency contact number">
+            <div class="error-message"></div>
+        </div>
+
+        <!-- Location -->
+        <div class="form-group">
+            <label>Location (City/Area)</label>
+            <input type="text" name="location" class="form-control"
+                   pattern="[A-Za-z ]{3,50}"
+                   required
+                   title="Enter a valid city/area name"
+                   placeholder="e.g. Downtown, City Center">
+            <div class="error-message"></div>
+        </div>
+
+        <!-- Address -->
+        <div class="form-group">
+            <label>Full Address</label>
+            <textarea name="address" class="form-control"
+                      minlength="10"
+                      required
+                      rows="3"
+                      placeholder="Detailed hospital address"></textarea>
+            <div class="error-message"></div>
+        </div>
+
+        <!-- Logo -->
+        <div class="form-group">
+            <label>Hospital Logo / Banner</label>
+            <input type="file" name="logo" class="form-control"
+                   accept="image/png, image/jpeg">
+            <div class="error-message"></div>
+        </div>
+
+        <button type="submit" class="btn-submit">Register Hospital</button>
+
+        <p style="text-align: center; margin-top: 20px;">
+            Already registered?
+            <a href="/login" style="color: var(--primary);">Login here</a>
+        </p>
+    </form>
+</div>
+
+<script>
+document.getElementById("hospitalForm").addEventListener("submit", function(event) {
+    let form = this;
+    let inputs = form.querySelectorAll(".form-control");
+    let isValid = true;
+
+    inputs.forEach(function(input) {
+        let errorDiv = input.nextElementSibling;
+
+        if (!input.checkValidity()) {
+            isValid = false;
+            errorDiv.textContent = input.validationMessage;
+        } else {
+            errorDiv.textContent = "";
+        }
+    });
+
+    if (!isValid) {
+        event.preventDefault();
+    }
+});
+</script>
+
+{% endblock %}

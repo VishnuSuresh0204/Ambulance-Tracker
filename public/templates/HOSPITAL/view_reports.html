@@ -1,0 +1,37 @@
+{% extends 'HOSPITAL/commen.html' %}
+{% block hospital_body %}
+<div class="header">
+    <div>
+        <h1>Mission Reports</h1>
+        <p style="color: var(--gray);">Clinical incident logs from field units</p>
+    </div>
+</div>
+
+<div class="card" style="padding: 0; overflow: hidden;">
+    <table>
+        <thead>
+            <tr>
+                <th>Booking ID</th>
+                <th>Condition Observations</th>
+                <th>Vitals recorded</th>
+                <th>Timestamp</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in val %}
+            <tr>
+                <td style="font-weight: 600;">#{{ i.booking_id }}</td>
+                <td style="max-width: 300px; font-size: 0.9rem;">{{ i.patient_condition }}</td>
+                <td style="max-width: 300px; font-size: 0.9rem;">{{ i.vitals }}</td>
+                <td>{{ i.created_at|date:"d M, H:i" }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" style="text-align: center; color: var(--gray); padding: 40px;">No medical incident
+                    reports filed in this mission.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

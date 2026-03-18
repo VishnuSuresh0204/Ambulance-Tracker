@@ -1,0 +1,81 @@
+{% extends 'ADMIN/commen.html' %}
+{% block admin_body %}
+<div class="header">
+    <div>
+        <h1>Ambulance Fleet Management</h1>
+        <p style="color: var(--gray);">Overview and control of all registered ambulance units</p>
+    </div>
+</div>
+
+<div class="card" style="padding: 0; overflow: hidden;">
+    <table>
+        <thead>
+            <tr>
+                <th>Ambulance No</th>
+                <th>Hospital</th>
+                <th>Driver Name</th>
+                <th>Phone</th>
+                <th>Documents</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in val %}
+            <tr>
+                <td style="font-weight: 600;">{{ i.ambulance_no }}</td>
+                <td>{{ i.hospital.hospital_name }}</td>
+                <td>{{ i.driver_name }}</td>
+                <td>{{ i.phone }}</td>
+                <td>
+                    <div style="display: flex; gap: 10px; font-size: 0.8rem;">
+                        {% if i.license_doc %}
+                        <a href="{{ i.license_doc.url }}" target="_blank"
+                            style="color: var(--primary); text-decoration: none;"><i class="fas fa-id-card"></i>
+                            License</a>
+                        {% endif %}
+                        {% if i.registration_doc %}
+                        <a href="{{ i.registration_doc.url }}" target="_blank"
+                            style="color: var(--primary); text-decoration: none;"><i class="fas fa-file-contract"></i>
+                            RC</a>
+                        {% endif %}
+                    </div>
+                </td>
+                <td>
+                    <div style="display: flex; flex-direction: column; gap: 5px;">
+                        <span class="status-badge 
+                            {% if i.status == 'approved' %}badge-approved
+                            {% elif i.status == 'pending' %}badge-pending
+                            {% else %}badge-rejected{% endif %}">
+                            {{ i.status|upper }}
+                        </span>
+                        <div style="display: flex; gap: 5px; font-size: 0.7rem; font-weight: 700;">
+                            <span style="color: {% if i.is_online %}#2bc067{% else %}#6c757d{% endif %};">
+                                {% if i.is_online %}ONLINE{% else %}OFFLINE{% endif %}
+                            </span>
+                            <span style="color: var(--accent);">| {{ i.trip_status|upper }}</span>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    <div style="display: flex; gap: 8px;">
+                        {% if i.status == 'blocked' %}
+                        <a href="/admin_ambulance_action/?id={{ i.id }}&act=available" class="btn"
+                            style="padding: 5px 12px; font-size: 0.8rem; background: rgba(43, 192, 103, 0.1); color: #2bc067;">UNBLOCK</a>
+                        {% else %}
+                        <a href="/admin_ambulance_action/?id={{ i.id }}&act=blocked" class="btn"
+                            style="padding: 5px 12px; font-size: 0.8rem; background: rgba(217, 4, 41, 0.1); color: var(--primary);">BLOCK</a>
+                        {% endif %}
+                    </div>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7" style="text-align: center; color: var(--gray); padding: 40px;">No ambulances registered
+                    yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

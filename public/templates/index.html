@@ -1,0 +1,255 @@
+{% extends 'commen.html' %}
+{% block body %}
+<style>
+  /* Hero Section */
+  .hero {
+    height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    /* Updated to your local path with a 50% dark overlay for text clarity */
+    background-color: #1a1a1a; 
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                      url('/static/assets/img/ambulance.webp');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    border-radius: 15px;
+    margin-bottom: 60px;
+    padding: 0 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    font-weight: 800;
+    line-height: 1.1;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+  }
+
+  .hero p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+  }
+
+  /* Registration Section */
+  .reg-floating {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: -80px;
+    z-index: 10;
+    position: relative;
+    padding: 0 20px;
+  }
+
+  .reg-card {
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    border-top: 5px solid var(--primary);
+  }
+
+  /* Stats Section */
+  .stats-bar {
+    background: var(--accent);
+    padding: 40px 20px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    color: white;
+    text-align: center;
+    margin: 50px 0;
+  }
+
+  .stat-item {
+    padding: 20px;
+  }
+
+  .stat-item h3 {
+    font-size: 2.5rem;
+    margin-bottom: 5px;
+    color: var(--primary);
+  }
+
+  /* Services Section */
+  .section-container {
+    padding: 60px 0;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+  }
+
+  .service-card {
+    padding: 30px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: 0.3s;
+    text-align: center;
+  }
+
+  .service-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .service-card i {
+    font-size: 2.5rem;
+    color: var(--primary);
+    margin-bottom: 20px;
+  }
+
+  .section-title {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  .section-title h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: var(--accent);
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+  }
+
+  .btn-accent {
+    background: var(--accent);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+  }
+</style>
+
+<div class="hero">
+  <h1>Every Second Counts <br>In An Emergency</h1>
+  <p>Our advanced ambulance tracking and booking system ensures you get medical help when you need it most. 24/7
+    dedicated support for life-saving responses.</p>
+  <div style="display: flex; gap: 20px;">
+    <a href="/register_user" class="btn-primary">Request Help Now</a>
+    <a href="/login" class="btn-accent" style="background: rgba(255,255,255,0.2); backdrop-filter: blur(10px);">Login
+      Portal</a>
+  </div>
+</div>
+
+<div class="reg-floating" id="register" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+  <div class="reg-card">
+    <i class="fas fa-user-plus"
+      style="font-size: 3rem; color: var(--primary); margin-bottom: 15px; display: block;"></i>
+    <h3>User Registration</h3>
+    <p style="margin-bottom: 25px; color: var(--gray);">Sign up to book ambulances instantly and track live locations.
+    </p>
+    <a href="/register_user" class="btn-primary">Register as User</a>
+  </div>
+  <div class="reg-card" style="border-top-color: var(--accent);">
+    <i class="fas fa-hospital" style="font-size: 3rem; color: var(--accent); margin-bottom: 15px; display: block;"></i>
+    <h3>Hospital Registration</h3>
+    <p style="margin-bottom: 25px; color: var(--gray);">Join our network to manage your ambulance fleet and emergency
+      alerts.</p>
+    <a href="/register_hospital" class="btn-accent">Register as Hospital</a>
+  </div>
+  <div class="reg-card" style="border-top-color: var(--primary);">
+    <i class="fas fa-ambulance"
+      style="font-size: 3rem; color: var(--primary); margin-bottom: 15px; display: block;"></i>
+    <h3>Ambulance Signup</h3>
+    <p style="margin-bottom: 25px; color: var(--gray);">Register your ambulance unit to provide emergency transport
+      services.</p>
+    <a href="/register_ambulance" class="btn-primary" style="background: var(--accent);">Register Ambulance</a>
+  </div>
+</div>
+
+<div class="section-container">
+  <div class="section-title">
+    <h2>Our Core Services</h2>
+    <p>Providing seamless coordination between patients and emergency services</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <i class="fas fa-map-marker-alt"></i>
+      <h3>Live Tracking</h3>
+      <p>Monitor your assigned ambulance in real-time. Know exactly when help will arrive.</p>
+    </div>
+    <div class="service-card">
+      <i class="fas fa-file-medical"></i>
+      <h3>Patient Reporting</h3>
+      <p>Ambulances can send vital patient data to hospitals while in transit for better preparation.</p>
+    </div>
+    <div class="service-card">
+      <i class="fas fa-shield-virus"></i>
+      <h3>Verified Providers</h3>
+      <p>All hospitals and ambulances are verified to ensure high-quality medical standard and safety.</p>
+    </div>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat-item">
+    <h3>100+</h3>
+    <p>Partner Hospitals</p>
+  </div>
+  <div class="stat-item">
+    <h3>500+</h3>
+    <p>Ambulances Ready</p>
+  </div>
+  <div class="stat-item">
+    <h3>15k+</h3>
+    <p>Successful Trips</p>
+  </div>
+  <div class="stat-item">
+    <h3>2.5m</h3>
+    <p>Avg. Response Time</p>
+  </div>
+</div>
+
+<div class="section-container" style="background: rgba(217, 4, 41, 0.03); border-radius: 15px; padding: 60px 40px;">
+  <div class="section-title">
+    <h2>How It Works</h2>
+    <p>Simple steps to get emergency assistance</p>
+  </div>
+  <div style="display: flex; justify-content: space-around; flex-wrap: wrap; text-align: center;">
+    <div style="flex: 1; min-width: 200px; padding: 20px;">
+      <h4 style="color: var(--primary); font-size: 2rem;">1</h4>
+      <p><b>Book</b><br>Login and request an ambulance to your location with one tap.</p>
+    </div>
+    <div style="flex: 1; min-width: 200px; padding: 20px;">
+      <h4 style="color: var(--primary); font-size: 2rem;">2</h4>
+      <p><b>Assign</b><br>The nearest available ambulance from a partner hospital is dispatched.</p>
+    </div>
+    <div style="flex: 1; min-width: 200px; padding: 20px;">
+      <h4 style="color: var(--primary); font-size: 2rem;">3</h4>
+      <p><b>Respond</b><br>Hospital receives patient vitals via the live reporting system.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section-container"
+  style="text-align: center; background: var(--accent); color: white; border-radius: 15px; margin-top: 50px; padding: 60px;">
+  <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Support Our Network</h2>
+  <p style="font-size: 1.1rem; opacity: 0.8; margin-bottom: 30px;">Are you a medical service provider? Join us to expand
+    your emergency reach.</p>
+  <a href="/register_hospital" class="btn-primary" style="padding: 15px 50px;">GET STARTED TODAY</a>
+</div>
+
+{% endblock %}

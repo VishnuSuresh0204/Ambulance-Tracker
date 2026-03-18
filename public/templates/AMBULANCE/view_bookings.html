@@ -1,0 +1,85 @@
+{% extends 'AMBULANCE/commen.html' %}
+{% block ambulance_body %}
+<div class="header">
+    <div>
+        <h1>Mission History</h1>
+        <p style="color: var(--gray);">Assigned emergency tasks and status</p>
+    </div>
+</div>
+
+<div class="card" style="padding: 0; overflow: hidden;">
+    <table>
+        <thead>
+            <tr>
+                <th>Time</th>
+                <th>Patient</th>
+                <th>Location</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in val %}
+            <tr>
+                <td>{{ i.booking_date|date:"H:i, d M" }}</td>
+                <td style="font-weight: 600;">{{ i.user.name }}</td>
+                <td style="font-size: 0.9rem; max-width: 300px;">{{ i.pickup_location }}</td>
+                <td>
+                    <span class="status-badge 
+                        {% if i.status == 'requested' or i.status == 'pending' %}badge-pending
+                        {% elif i.status == 'accepted' or i.status == 'on the way' or i.status == 'arrived' or i.status == 'picked up' or i.status == 'reached hospital' %}badge-on-trip
+                        {% elif i.status == 'completed' %}badge-approved
+                        {% else %}badge-rejected{% endif %}">
+                        {{ i.status|upper }}
+                    </span>
+                </td>
+                <td>
+                    {% if i.status == 'requested' or i.status == 'pending' %}
+                    <a href="/ambulance_update_status/?id={{ i.id }}&st=accepted" class="btn btn-primary"
+                        style="padding: 6px 12px; font-size: 0.8rem;">Accept Request</a>
+                    {% elif i.status == 'accepted' %}
+                    <a href="/ambulance_update_status/?id={{ i.id }}&st=on the way" class="btn btn-primary"
+                        style="padding: 6px 12px; font-size: 0.8rem; background: #6610f2;">Start Journey</a>
+                    {% elif i.status == 'on the way' %}
+                    <a href="/ambulance_update_status/?id={{ i.id }}&st=reached incident spot" class="btn btn-primary"
+                        style="padding: 6px 12px; font-size: 0.8rem; background: #fd7e14;">Reached Incident Spot</a>
+                    {% elif i.status == 'reached incident spot' %}
+                    <a href="/ambulance_add_patient_details/?id={{ i.id }}" class="btn btn-primary"
+                        style="padding: 6px 12px; font-size: 0.8rem; background: #d63384;">Pick Up Patient</a>
+                    {% elif i.status == 'picked up' %}
+                    <div style="display: flex; gap: 5px; flex-wrap: wrap;">
+                        <a href="/ambulance_update_status/?id={{ i.id }}&st=reached hospital" class="btn btn-primary"
+                            style="padding: 6px 12px; font-size: 0.8rem; background: #0dcaf0;">Reached Hospital</a>
+                        <a href="/ambulance_send_report/?id={{ i.id }}" class="btn"
+                            style="padding: 6px 12px; font-size: 0.8rem; background: #6c757d; color: white;">
+                            <i class="fas fa-file-medical"></i> Start Report
+                        </a>
+                    </div>
+                    {% elif i.status == 'reached hospital' %}
+                    <div style="display: flex; gap: 5px; flex-wrap: wrap;">
+                        <a href="/ambulance_send_report/?id={{ i.id }}" class="btn btn-primary"
+                            style="padding: 6px 12px; font-size: 0.8rem; background: var(--success);">
+                            <i class="fas fa-file-check"></i> Complete Mission & Report
+                        </a>
+                        <a href="/ambulance_update_status/?id={{ i.id }}&st=completed" class="btn"
+                            style="padding: 6px 12px; font-size: 0.8rem; background: #6c757d; color: white;">
+                            <i class="fas fa-check-circle"></i> Direct Complete Mission
+                        </a>
+                    </div>
+                    {% elif i.status == 'completed' %}
+                    <span class="text-muted small"><i class="fas fa-check-double"></i> Finished</span>
+                    {% else %}
+                    <span style="color: var(--gray); font-size: 0.85rem;">Closed</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" style="text-align: center; color: var(--gray); padding: 40px;">No current mission
+                    assignments.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

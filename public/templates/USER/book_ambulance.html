@@ -1,0 +1,57 @@
+{% extends 'USER/commen.html' %}
+{% block user_body %}
+<div class="header">
+    <div>
+        <h1>Book Emergency Service</h1>
+        <p style="color: var(--gray);">Confirm your pickup location for emergency assistance</p>
+    </div>
+</div>
+
+<div style="display: flex; justify-content: center;">
+    <div class="card" style="width: 100%; max-width: 600px; border-top: 5px solid var(--primary);">
+        {% if amb %}
+        <div
+            style="background: var(--light); padding: 15px; border-radius: 8px; margin-bottom: 25px; border-left: 4px solid var(--primary);">
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <i class="fas fa-truck-medical" style="font-size: 1.5rem; color: var(--primary);"></i>
+                <div>
+                    <h4 style="margin: 0;">{{ amb.ambulance_no }}</h4>
+                    <p style="margin: 0; font-size: 0.85rem; color: var(--gray);">
+                        <i class="fas fa-location-dot"></i>
+                        {% if amb.current_location %}{{ amb.current_location }}{% else %}Location active{% endif %}
+                    </p>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <div style="text-align: center; margin-bottom: 30px;">
+            <i class="fas fa-ambulance" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 15px;"></i>
+            <h2>Pickup Request</h2>
+            <p style="color: var(--gray);">Please provide accurate details for rapid response</p>
+        </div>
+
+        <form action="/user_book_ambulance/?aid={{ aid }}" method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label>Detailed Pickup Location</label>
+                <textarea name="location" class="form-control" rows="4" required
+                    placeholder="Enter street name, house number, landmarks..."></textarea>
+            </div>
+
+            <div class="form-group" style="margin-top: 20px;">
+                <label>Emergency Description (Optional)</label>
+                <textarea name="description" class="form-control" rows="3"
+                    placeholder="Briefly describe the emergency or patient condition..."></textarea>
+            </div>
+
+            <div style="margin-top: 30px;">
+                <button type="submit" class="btn btn-primary"
+                    style="width: 100%; padding: 15px; justify-content: center;">
+                    <i class="fas fa-check-circle"></i> Confirm Booking
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

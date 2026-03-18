@@ -1,0 +1,54 @@
+{% extends 'HOSPITAL/commen.html' %}
+{% block hospital_body %}
+<div class="header">
+    <div>
+        <h1>Recruit Ambulance Unit</h1>
+        <p style="color: var(--gray);">Assign an independent medical vehicle to your fleet</p>
+    </div>
+</div>
+
+<div style="display: flex; justify-content: center; padding-bottom: 50px;">
+    <div class="card" style="width: 100%; max-width: 700px; border-top: 5px solid var(--primary); padding: 40px;">
+        <div style="margin-bottom: 30px;">
+            <p style="color: var(--gray); font-size: 0.95rem; text-align: center;">Choose an unassigned ambulance unit
+                from the network pool to add to your hospital fleet.</p>
+        </div>
+
+        <div class="unit-pool">
+            {% for unit in available_units %}
+            <div style="background: #fbfbfb; border: 1px solid #eee; border-radius: 12px; padding: 20px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; transition: 0.3s;"
+                onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='#eee'">
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <div
+                        style="width: 50px; height: 50px; background: rgba(217, 4, 41, 0.05); color: var(--primary); display: flex; align-items: center; justify-content: center; border-radius: 10px; font-size: 1.2rem;">
+                        <i class="fas fa-ambulance"></i>
+                    </div>
+                    <div>
+                        <div style="font-weight: 700; color: var(--accent); font-size: 1.1rem;">{{ unit.ambulance_no }}
+                        </div>
+                        <div style="font-size: 0.85rem; color: var(--gray); margin-top: 4px;">
+                            <i class="fas fa-user"></i> {{ unit.driver_name }} &nbsp;
+                            <i class="fas fa-phone"></i> {{ unit.phone }}
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <a href="/hospital_add_to_fleet/?id={{ unit.id }}" class="btn btn-primary"
+                        style="padding: 10px 20px; border-radius: 8px; font-size: 0.9rem;">
+                        <i class="fas fa-plus"></i> ADD TO FLEET
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <div style="text-align: center; padding: 60px 20px; border: 2px dashed #eee; border-radius: 15px;">
+                <i class="fas fa-search"
+                    style="font-size: 3rem; color: #f0f0f0; margin-bottom: 20px; display: block;"></i>
+                <h3 style="color: var(--gray);">No available units found</h3>
+                <p style="color: #999; font-size: 0.9rem; max-width: 300px; margin: 10px auto;">All registered
+                    ambulances are currently assigned to hospitals.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
